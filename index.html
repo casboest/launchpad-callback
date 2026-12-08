@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Boest Launchpad · koppeling</title></head>
-<body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
-<div id="m" style="text-align:center;max-width:520px;padding:24px"><div style="color:#F97316;font-weight:800;font-size:28px">Boest Launchpad</div><p>Facebook-koppeling wordt afgerond…</p></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boest Launchpad</title></head>
+<body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0">
+<div id="m" style="max-width:620px;padding:32px;line-height:1.55">
+<div style="color:#F97316;font-weight:800;font-size:30px">Boest Launchpad</div>
+<p>Boest Launchpad is an internal campaign-building tool used by the media buyers of Boest B.V. and its sister agencies within the Eager group (Amsterdam, the Netherlands).</p>
+<p>Employees sign in with Facebook Login for Business, choose an ad account, Facebook Page and Instagram account they already manage in Business Manager, and create campaigns, ad sets and ads for the advertisers they work for. Everything is created in paused status; activation is a separate manual step in Meta Ads Manager.</p>
+<p>The tool runs locally on the employee's own computer. This page only completes the Facebook sign-in by passing the authorization response to that local app. Nothing is stored here.</p>
+<p>Privacy policy: <a style="color:#F97316" href="https://boest.nl/privacy-policy/">boest.nl/privacy-policy</a><br>Terms: <a style="color:#F97316" href="https://boest.nl/algemene-voorwaarden/">boest.nl/algemene-voorwaarden</a><br>Data deletion: email <a style="color:#F97316" href="mailto:events@boest.nl">events@boest.nl</a> to have any data linked to your Facebook account removed.<br>Contact: Boest B.V., Vondelstraat 35, 1054 GJ Amsterdam, events@boest.nl</p>
+</div>
 <script>
 (function () {
   var q = window.location.search;
-  // Stuurt alleen de Facebook-respons (code/state of fout) door naar de lokale launcher op deze computer.
-  if (/[?&](code|error)=/.test(q)) { window.location.replace('http://localhost:8765/' + q); }
-  else { document.getElementById('m').innerHTML = '<div style="color:#F97316;font-weight:800;font-size:28px">Boest Launchpad</div><p>Deze pagina rondt de Facebook-koppeling van de Boest Launchpad af. Er wordt hier niets opgeslagen.</p>'; }
+  // Only forwards the Facebook OAuth response (code/state or error) to the local Launchpad on this computer.
+  if (/[?&](code|error)=/.test(q)) {
+    document.getElementById('m').innerHTML = '<div style="color:#F97316;font-weight:800;font-size:30px">Boest Launchpad</div><p>Completing Facebook sign-in…</p>';
+    window.location.replace('http://localhost:8765/' + q);
+  }
 })();
 </script></body></html>
