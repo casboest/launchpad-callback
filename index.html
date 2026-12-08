@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Boest Launchpad · koppeling</title></head>
+<body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
+<div id="m" style="text-align:center;max-width:520px;padding:24px"><div style="color:#F97316;font-weight:800;font-size:28px">Boest Launchpad</div><p>Facebook-koppeling wordt afgerond…</p></div>
+<script>
+(function () {
+  var q = window.location.search;
+  // Stuurt alleen de Facebook-respons (code/state of fout) door naar de lokale launcher op deze computer.
+  if (/[?&](code|error)=/.test(q)) { window.location.replace('http://localhost:8765/' + q); }
+  else { document.getElementById('m').innerHTML = '<div style="color:#F97316;font-weight:800;font-size:28px">Boest Launchpad</div><p>Deze pagina rondt de Facebook-koppeling van de Boest Launchpad af. Er wordt hier niets opgeslagen.</p>'; }
+})();
+</script></body></html>
